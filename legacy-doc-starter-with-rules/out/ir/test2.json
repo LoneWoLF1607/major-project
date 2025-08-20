@@ -1,0 +1,46 @@
+{
+  "program": "ORDER-PROCESSOR",
+  "files": [
+    {
+      "name": "ORDER-FILE",
+      "type": "FILE-FD",
+      "assign": "\"ORDERS"
+    },
+    {
+      "name": "CUST-FILE",
+      "type": "FILE-FD",
+      "assign": "\"CUSTOMERS"
+    },
+    {
+      "name": "REPORT-FILE",
+      "type": "FILE-FD",
+      "assign": "\"ORDER"
+    }
+  ],
+  "paragraphs": [],
+  "performs": [
+    "INLINE-PERFORM"
+  ],
+  "calls": [],
+  "features": [
+    "perform_until",
+    "string_handling",
+    "file_io",
+    "arithmetic",
+    "report_writer"
+  ],
+  "metadata": {
+    "author": "CHATGPT",
+    "date_written": "2025-08-19",
+    "data_items_count": 0,
+    "sql_statements_count": 0,
+    "cics_commands_count": 0,
+    "copybooks_count": 0,
+    "complexity_score": 7
+  },
+  "details": {
+    "sql_types": [],
+    "cics_commands": [],
+    "copybooks": []
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "program": "INSURANCE",
+  "files": [],
+  "paragraphs": [],
+  "performs": [],
+  "calls": [],
+  "features": [
+    "string_handling"
+  ],
+  "metadata": {
+    "author": null,
+    "date_written": null,
+    "data_items_count": 2,
+    "sql_statements_count": 0,
+    "cics_commands_count": 0,
+    "copybooks_count": 0,
+    "complexity_score": 0
+  },
+  "details": {
+    "sql_types": [],
+    "cics_commands": [],
+    "copybooks": []
+  }
+}

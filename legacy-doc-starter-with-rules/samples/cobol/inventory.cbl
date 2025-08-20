@@ -1,0 +1,12 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. INVENTORY.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 WS-COUNT PIC 9(4).
+       PROCEDURE DIVISION.
+       MAIN.
+           PERFORM UNTIL WS-COUNT > 100
+               ADD 1 TO WS-COUNT
+           END-PERFORM
+           STOP RUN.
+    

@@ -1,0 +1,287 @@
+rules:
+  # Complexity-based rules
+  - name: Simple Rehost Candidate
+    if:
+      max_complexity: 10
+      max_files: 2
+    advise: |
+      Low complexity program. Consider rehosting to cloud with COBOL runtime (Micro Focus, IBM COBOL).
+      Wrap with REST APIs for modern integration while maintaining COBOL core.
+
+  - name: Moderate Refactor Candidate
+    if:
+      min_paragraphs: 5
+      max_complexity: 30
+      max_files: 5
+    advise: |
+      Medium complexity. Consider selective refactoring: modernize I/O operations, 
+      extract business logic to services, maintain COBOL for stable calculations.
+
+  - name: Complex Rewrite Candidate
+    if:
+      min_paragraphs: 20
+      min_complexity: 50
+    advise: |
+      High complexity warrants complete rewrite. Decompose into microservices,
+      use domain-driven design, implement in Java/Spring Boot or .NET Core.
+
+  - name: Batch Processing Modernization
+    if:
+      min_performs: 10
+      features: ["file_io", "sort_merge"]
+    advise: |
+      Batch processing detected. Modernize to Apache Spark, Spring Batch, or Azure Data Factory.
+      Consider event-driven architecture for real-time processing needs.
+
+  # Feature-specific modernization rules
+  - name: Database Migration Required
+    if:
+      features: ["embedded_sql"]
+    advise: |
+      Embedded SQL found. Migrate to modern database access: JPA/Hibernate for Java,
+      Entity Framework for .NET, or stored procedures for complex queries.
+      Consider NoSQL for unstructured data needs.
+
+  - name: CICS Transaction Modernization
+    if:
+      features: ["cics"]
+    advise: |
+      CICS transactions detected. Transform to REST/GraphQL APIs with Spring Boot or .NET Core.
+      Use API Gateway for routing, implement circuit breakers for resilience.
+      Consider containerization with Kubernetes for scalability.
+
+  - name: File I/O Modernization
+    if:
+      features: ["file_io"]
+      min_files: 3
+    advise: |
+      Multiple file operations found. Migrate to:
+      - Relational databases (PostgreSQL, Oracle) for structured data
+      - Object storage (S3, Azure Blob) for documents
+      - Message queues (Kafka, RabbitMQ) for inter-system communication
+      - APIs for external data exchange
+
+  - name: String Operations Update
+    if:
+      features: ["string_handling"]
+    advise: |
+      String manipulation detected. Modern languages offer superior string handling.
+      Use StringBuilder in Java/.NET, regular expressions for pattern matching,
+      and specialized libraries for parsing (Jackson for JSON, JAXB for XML).
+
+  - name: Arithmetic Modernization
+    if:
+      features: ["arithmetic"]
+    advise: |
+      COBOL arithmetic operations found. For financial calculations requiring precision,
+      use BigDecimal in Java or decimal in C#. Consider specialized libraries for
+      complex mathematical operations. Implement unit tests for calculation accuracy.
+
+  - name: Legacy Flow Control
+    if:
+      features: ["goto"]
+    advise: |
+      GO TO statements detected - high priority for refactoring!
+      Replace with structured programming: if-else, switch-case, try-catch blocks.
+      Extract complex logic into separate methods. This is critical for maintainability.
+
+  - name: Table/Array Modernization
+    if:
+      features: ["tables", "table_search"]
+    advise: |
+      COBOL tables/arrays found. Modernize to:
+      - Collections Framework (Java) or LINQ (.NET)
+      - Use HashMap/Dictionary for key-based lookups
+      - Implement database indexing for large datasets
+      - Consider caching strategies (Redis, Hazelcast) for performance
+
+  - name: Screen I/O Transformation
+    if:
+      features: ["screen_io"]
+    advise: |
+      Terminal I/O operations detected. Transform to:
+      - Web UI with React/Angular/Vue.js
+      - Mobile apps for field operations
+      - REST APIs for headless operations
+      - Consider Progressive Web Apps (PWA) for offline capability
+
+  - name: Batch to Stream Processing
+    if:
+      features: ["sort_merge", "file_io"]
+      min_files: 2
+    advise: |
+      Sort/merge operations indicate batch processing. Consider:
+      - Apache Kafka for stream processing
+      - Apache Flink for complex event processing
+      - Cloud-native solutions (AWS Kinesis, Azure Stream Analytics)
+      - Implement event sourcing for audit trails
+
+  - name: Copybook Decomposition
+    if:
+      features: ["copybooks"]
+    advise: |
+      COBOL copybooks detected. Transform to:
+      - Shared libraries or NuGet/Maven packages
+      - API contracts (OpenAPI/Swagger specifications)
+      - Protocol Buffers or Apache Avro for data serialization
+      - Centralized schema registry for data governance
+
+  - name: Report Writer Migration
+    if:
+      features: ["report_writer"]
+    advise: |
+      Report generation detected. Modernize to:
+      - Business Intelligence tools (Tableau, Power BI)
+      - Reporting libraries (JasperReports, Crystal Reports)
+      - Self-service analytics platforms
+      - Export capabilities to Excel/PDF/CSV
+
+  - name: Conditional Logic Modernization
+    if:
+      features: ["evaluate", "condition_names"]
+    advise: |
+      Complex conditionals found. EVALUATE maps well to switch expressions.
+      88-level conditions should become enums or constants.
+      Consider rules engine (Drools, Easy Rules) for complex business logic.
+
+  - name: Loop Optimization
+    if:
+      features: ["perform_varying", "perform_until", "perform_times"]
+    advise: |
+      Various loop types detected. Modernize to:
+      - Stream API (Java 8+) for functional processing
+      - LINQ for data querying (.NET)
+      - Parallel processing for performance
+      - Consider async/await patterns for I/O-bound operations
+
+  - name: Data Structure Modernization
+    if:
+      features: ["redefines"]
+    advise: |
+      REDEFINES clauses indicate complex data structures. Modernize using:
+      - Union types or inheritance hierarchies
+      - JSON/XML for flexible schemas
+      - Domain model with proper encapsulation
+      - Consider document databases for variable structures
+
+  - name: Object COBOL Migration
+    if:
+      features: ["object_cobol"]
+    advise: |
+      Object-oriented COBOL detected. Direct migration path to:
+      - Java or C# with similar class structures
+      - Preserve inheritance hierarchies
+      - Transform methods to modern syntax
+      - Add dependency injection for loose coupling
+
+  - name: Intrinsic Functions Update
+    if:
+      features: ["intrinsic_functions"]
+    advise: |
+      COBOL intrinsic functions used. Map to standard library functions:
+      - Math libraries for calculations
+      - Date/time APIs (Java Time, Joda-Time)
+      - String utilities in Apache Commons or Guava
+      - Financial libraries for specialized calculations
+
+  - name: Subprogram Modernization
+    if:
+      features: ["subprograms"]
+      min_calls: 3
+    advise: |
+      Multiple subprogram calls detected. Transform to:
+      - Microservices architecture with service mesh
+      - gRPC for high-performance inter-service communication
+      - Message bus for asynchronous communication
+      - API Gateway for external access
+
+  - name: Performance-Critical Path
+    if:
+      features: ["perform_with_test", "table_search"]
+      min_complexity: 20
+    advise: |
+      Performance-sensitive operations detected. Optimize with:
+      - In-memory data grids (Hazelcast, Apache Ignite)
+      - Database query optimization and indexing
+      - Caching strategies at multiple levels
+      - Consider compiled languages (Go, Rust) for critical paths
+
+  - name: Legacy Integration Points
+    if:
+      min_calls: 5
+      features: ["copybooks", "subprograms"]
+    advise: |
+      Multiple integration points found. Implement:
+      - Enterprise Service Bus (ESB) or Integration Platform
+      - API Management platform for governance
+      - Event-driven architecture with publish-subscribe
+      - Consider iPaaS solutions for cloud integration
+
+  - name: Minimal Modernization
+    if:
+      max_complexity: 5
+      max_files: 1
+      max_paragraphs: 3
+    advise: |
+      Very simple program. Consider:
+      - Containerize as-is with minimal changes
+      - Expose as serverless function (AWS Lambda, Azure Functions)
+      - May not require rewriting if stable and working
+
+  # Combined Pattern Rules
+  - name: Financial Processing System
+    if:
+      features: ["arithmetic", "file_io", "embedded_sql"]
+      min_complexity: 25
+    advise: |
+      Financial processing system detected. Modernize to:
+      - Use Spring Boot/Quarkus with JPA for data access
+      - Implement Double-Entry Bookkeeping patterns
+      - Add event sourcing for financial audit trails
+      - Consider blockchain for immutable transaction logs
+      - Use specialized financial libraries (Apache Fineract)
+
+  - name: Legacy ETL Pipeline
+    if:
+      features: ["sort_merge", "file_io", "tables", "perform_varying"]
+      min_files: 3
+    advise: |
+      ETL processing pattern detected. Transform to:
+      - Apache Spark or Apache Beam for data processing
+      - Airflow/NiFi for workflow orchestration
+      - Delta Lake/Iceberg for data lakehouse architecture
+      - Implement data quality checks and monitoring
+      
+  - name: Transaction Processing System
+    if:
+      features: ["cics", "embedded_sql", "screen_io"]
+      min_paragraphs: 10
+    advise: |
+      Online transaction processing system detected. Modernize to:
+      - Microservices with Spring Cloud/Quarkus
+      - React/Angular frontend with Material Design
+      - Event Sourcing with Axon/EventStore
+      - Implement SAGA patterns for distributed transactions
+
+  - name: Report Generation System
+    if:
+      features: ["report_writer", "sort_merge", "string_handling"]
+      min_performs: 8
+    advise: |
+      Complex reporting system detected. Transform to:
+      - Apache POI/iText for document generation
+      - Elasticsearch for text search and aggregations
+      - GraphQL for flexible data querying
+      - Consider data warehouse integration
+
+  - name: Batch Processing with Database
+    if:
+      features: ["embedded_sql", "file_io", "sort_merge", "tables"]
+      min_complexity: 15
+    advise: |
+      Database-heavy batch system detected. Modernize using:
+      - Spring Batch with chunk processing
+      - Parallel processing with ThreadPoolTaskExecutor
+      - Implement retry/recovery mechanisms
+      - Use connection pooling and batch updates
+

@@ -1,0 +1,45 @@
+{
+  "program": "PAYROLL-MANAGER",
+  "files": [
+    {
+      "name": "EMP-FILE",
+      "type": "FILE-FD",
+      "assign": "\"EMPLOYEE"
+    },
+    {
+      "name": "DEPT-FILE",
+      "type": "FILE-FD",
+      "assign": "\"DEPARTMENT"
+    },
+    {
+      "name": "REPORT-FILE",
+      "type": "FILE-FD",
+      "assign": "\"PAYROLL"
+    }
+  ],
+  "paragraphs": [],
+  "performs": [
+    "INLINE-PERFORM"
+  ],
+  "calls": [],
+  "features": [
+    "perform_until",
+    "string_handling",
+    "file_io",
+    "arithmetic"
+  ],
+  "metadata": {
+    "author": "CHATGPT",
+    "date_written": "2025-08-19",
+    "data_items_count": 0,
+    "sql_statements_count": 0,
+    "cics_commands_count": 0,
+    "copybooks_count": 0,
+    "complexity_score": 7
+  },
+  "details": {
+    "sql_types": [],
+    "cics_commands": [],
+    "copybooks": []
+  }
+}

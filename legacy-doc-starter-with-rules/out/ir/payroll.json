@@ -1,0 +1,28 @@
+{
+  "program": "PAYROLL",
+  "files": [],
+  "paragraphs": [],
+  "performs": [
+    "CALC-PARA"
+  ],
+  "calls": [],
+  "features": [
+    "perform_until",
+    "file_io",
+    "arithmetic"
+  ],
+  "metadata": {
+    "author": null,
+    "date_written": null,
+    "data_items_count": 1,
+    "sql_statements_count": 0,
+    "cics_commands_count": 0,
+    "copybooks_count": 0,
+    "complexity_score": 1
+  },
+  "details": {
+    "sql_types": [],
+    "cics_commands": [],
+    "copybooks": []
+  }
+}
